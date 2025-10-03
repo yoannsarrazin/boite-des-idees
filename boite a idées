@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Boîte à idées de la classe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    form {
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      width: 320px;
+    }
+    textarea {
+      resize: none;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 400px;
+    }
+    li {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💡 Boîte à idées de la classe</h1>
+
+  <form id="ideaForm">
+    <textarea id="idea" rows="4" placeholder="Écris ton idée ici..."></textarea>
+    <button type="submit">Envoyer</button>
+  </form>
+
+  <h2>📋 Idées reçues</h2>
+  <ul id="ideas"></ul>
+
+  <script>
+    const form = document.getElementById('ideaForm');
+    const list = document.getElementById('ideas');
+    const ideas = [];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = document.getElementById('idea').value.trim();
+      if (text.length > 0) {
+        ideas.push(text);
+        document.getElementById('idea').value = '';
+        render();
+      }
+    });
+
+    function render() {
+      list.innerHTML = '';
+      ideas.forEach((idea) => {
+        const li = document.createElement('li');
+        li.textContent = idea;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
